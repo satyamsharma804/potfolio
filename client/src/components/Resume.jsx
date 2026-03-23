@@ -1,4 +1,9 @@
 export default function Resume({ profile={}, projects=[], education=[], certifications=[] }) {
+  // Safe array helpers
+  const safeEducation      = Array.isArray(education)      ? education      : [];
+  const safeProjects       = Array.isArray(projects)       ? projects       : [];
+  const safeCertifications = Array.isArray(certifications) ? certifications : [];
+
   return (
     <section id="resume-section" style={{background:'var(--surface)'}}>
       <div className="sec"><div className="sec-inner">
@@ -65,7 +70,7 @@ export default function Resume({ profile={}, projects=[], education=[], certific
           {/* Education */}
           <ResSection label="Education">
             <div style={{display:'flex',flexDirection:'column',gap:'.9rem'}}>
-              {education.map((e,i) => (
+              {safeEducation.map((e,i) => (
                 <div key={e._id||i} style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',
                   gap:'2rem',padding:'.95rem 1.1rem',background:'rgba(255,255,255,.02)',
                   border:'1px solid rgba(255,255,255,.05)',borderRadius:11}}>
@@ -88,10 +93,10 @@ export default function Resume({ profile={}, projects=[], education=[], certific
           <ResSection label="Skills">
             <div style={{display:'flex',flexDirection:'column',gap:'.82rem'}}>
               {[
-                {cat:'Languages',  items:['C++','JavaScript','Python','Java']},
-                {cat:'Frontend',   items:['React.js','HTML/CSS','Tailwind CSS','Chart.js']},
+                {cat:'Languages',   items:['C++','JavaScript','Python','Java']},
+                {cat:'Frontend',    items:['React.js','HTML/CSS','Tailwind CSS','Chart.js']},
                 {cat:'Backend & DB',items:['Node.js','Express.js','MongoDB','MySQL','PHP']},
-                {cat:'Tools',      items:['Git','GitHub','Postman','VS Code']},
+                {cat:'Tools',       items:['Git','GitHub','Postman','VS Code']},
               ].map(g => (
                 <div key={g.cat} style={{display:'flex',alignItems:'center',gap:'1rem',flexWrap:'wrap'}}>
                   <span style={{fontFamily:"'Space Mono',monospace",fontSize:'.62rem',color:'var(--muted)',
@@ -113,7 +118,7 @@ export default function Resume({ profile={}, projects=[], education=[], certific
           {/* Projects */}
           <ResSection label="Projects">
             <div style={{display:'flex',flexDirection:'column',gap:'1.2rem'}}>
-              {projects.map((p,i) => (
+              {safeProjects.map((p,i) => (
                 <div key={p._id||i} style={{padding:'1.2rem 1.3rem',background:'rgba(255,255,255,.02)',
                   border:'1px solid rgba(255,255,255,.05)',borderRadius:11,
                   borderLeft:'3px solid var(--accent2)'}}>
@@ -121,7 +126,9 @@ export default function Resume({ profile={}, projects=[], education=[], certific
                     gap:'1rem',marginBottom:'.72rem',flexWrap:'wrap'}}>
                     <span style={{fontSize:'.93rem',fontWeight:700}}>{p.name}</span>
                     <span style={{fontFamily:"'Space Mono',monospace",fontSize:'.6rem',color:'var(--accent2)'}}>
-                      {p.overlayTags?.[p.overlayTags.length-1]}
+                      {Array.isArray(p.overlayTags) && p.overlayTags.length > 0
+                        ? p.overlayTags[p.overlayTags.length - 1]
+                        : ''}
                     </span>
                   </div>
                   <p style={{fontSize:'.82rem',color:'var(--muted2)',lineHeight:1.72}}>{p.desc}</p>
@@ -135,7 +142,7 @@ export default function Resume({ profile={}, projects=[], education=[], certific
           {/* Certifications */}
           <ResSection label="Certifications">
             <div style={{display:'flex',flexDirection:'column',gap:'.72rem'}}>
-              {certifications.slice(0,4).map((c,i) => (
+              {safeCertifications.slice(0,4).map((c,i) => (
                 <div key={c._id||i} style={{display:'flex',alignItems:'flex-start',gap:'.8rem',fontSize:'.84rem',color:'var(--muted2)'}}>
                   <span style={{width:7,height:7,background:'var(--accent)',borderRadius:'50%',
                     flexShrink:0,marginTop:'.42rem',boxShadow:'0 0 7px var(--accent)',display:'inline-block'}}/>
