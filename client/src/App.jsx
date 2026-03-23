@@ -8,7 +8,7 @@ import Footer   from './components/Footer';
 import { Skills, Projects, Education, Achievements, Certifications } from './components/Sections';
 import { getProfile, getProjects, getSkills, getEducation, getAchievements, getCertifications } from './api';
 
-// ── FALLBACK DATA (used when backend is offline) ──────────────────────────────
+// ── STATIC FALLBACK DATA — always shown on Vercel when backend is offline ─────
 const FALLBACK = {
   profile: {
     name:'Satyam Kumar', role:'Full Stack Developer',
@@ -43,18 +43,18 @@ const FALLBACK = {
       demo:'https://nashamukti.ct.ws/', code:'https://github.com/satyamsharma804/NashaMukti' },
   ],
   education:[
-    { _id:'e1', level:'Current',  inst:'Lovely Professional University', deg:'B.Tech — Computer Science & Engineering', loc:'📍 Phagwara, Punjab',  period:'Aug 2023 — Present',   score:'7.9',  scoreLbl:'CGPA' },
-    { _id:'e2', level:'Class XII',inst:'Kendriya Vidyalaya Sangathan',   deg:'Intermediate — PCM',                      loc:'📍 Patna, Bihar',       period:'Mar 2021 — May 2023',  score:'76%',  scoreLbl:'Percentage' },
-    { _id:'e3', level:'Class X',  inst:'The Bishops Heritage School',    deg:'Matriculation',                           loc:'📍 Patna, Bihar',       period:'Mar 2020 — May 2021',  score:'91%',  scoreLbl:'Percentage' },
+    { _id:'e1', level:'Current',   inst:'Lovely Professional University', deg:'B.Tech — Computer Science & Engineering', loc:'📍 Phagwara, Punjab', period:'Aug 2023 — Present',  score:'7.9', scoreLbl:'CGPA' },
+    { _id:'e2', level:'Class XII', inst:'Kendriya Vidyalaya Sangathan',   deg:'Intermediate — PCM',                      loc:'📍 Patna, Bihar',    period:'Mar 2021 — May 2023', score:'76%', scoreLbl:'Percentage' },
+    { _id:'e3', level:'Class X',   inst:'The Bishops Heritage School',    deg:'Matriculation',                           loc:'📍 Patna, Bihar',    period:'Mar 2020 — May 2021', score:'91%', scoreLbl:'Percentage' },
   ],
   achievements:[
-    { _id:'a1', icon:'🏆', title:'HackVerse 2024 — Round 2 Qualifier',     desc:'Qualified Round 2 at a 24-hour national-level hackathon. Rapid problem-solving, teamwork & delivery under pressure.', date:'Mar 2024' },
-    { _id:'a2', icon:'💻', title:'LeetCode — 200+ Problems Solved',         desc:'Consistently solving DSA across arrays, strings, trees, stacks, queues, linked lists, recursion & dynamic programming.', date:'Nov 2025' },
-    { _id:'a3', icon:'🎓', title:'Training — Full Stack at Cipher Schools', desc:'Completed intensive full-stack training building responsive apps with React.js, Node.js & Express.js.', date:'Jun – Jul 2025' },
-    { _id:'a4', icon:'🚀', title:'5+ Full-Stack Projects Shipped',           desc:'Independently designed, developed & deployed 3 complete web applications from idea to live product.', date:'2024 – 2026' },
+    { _id:'a1', icon:'🏆', title:'HackVerse 2024 — Round 2 Qualifier',      desc:'Qualified Round 2 at a 24-hour national-level hackathon. Rapid problem-solving, teamwork & delivery under pressure.', date:'Mar 2024' },
+    { _id:'a2', icon:'💻', title:'LeetCode — 200+ Problems Solved',          desc:'Consistently solving DSA across arrays, strings, trees, stacks, queues, linked lists, recursion & dynamic programming.', date:'Nov 2025' },
+    { _id:'a3', icon:'🎓', title:'Training — Full Stack at Cipher Schools',  desc:'Completed intensive full-stack training building responsive apps with React.js, Node.js & Express.js.', date:'Jun – Jul 2025' },
+    { _id:'a4', icon:'🚀', title:'5+ Full-Stack Projects Shipped',            desc:'Independently designed, developed & deployed 3 complete web applications from idea to live product.', date:'2024 – 2026' },
   ],
   certifications:[
-    { _id:'c1', emoji:'🌐', name:'Full Stack Web Development',               org:'Cipher Schools',      date:'Jul 2025', desc:'Building dynamic web apps with React.js, Node.js, Express.js & MongoDB.', bg:'#0a1628', badge:'#0ea5e9' },
+    { _id:'c1', emoji:'🌐', name:'Full Stack Web Development',                org:'Cipher Schools',      date:'Jul 2025', desc:'Building dynamic web apps with React.js, Node.js, Express.js & MongoDB.', bg:'#0a1628', badge:'#0ea5e9' },
     { _id:'c2', emoji:'🔒', name:'Privacy & Security in Online Social Media', org:'NPTEL',               date:'Sep 2024', desc:'Digital privacy, cybersecurity threats, data protection practices.',         bg:'#1a0800', badge:'#f97316' },
     { _id:'c3', emoji:'🌐', name:'Bits & Bytes of Computer Networking',       org:'Coursera',            date:'Sep 2024', desc:'TCP/IP, DNS, DHCP, network layers, protocols & troubleshooting.',           bg:'#000d2e', badge:'#0056d2' },
     { _id:'c4', emoji:'🐍', name:'Python Towards AI/ML',                      org:'CSE Pathshala',       date:'Mar 2024', desc:'Python fundamentals with AI/ML concepts, data handling & machine learning.', bg:'#100020', badge:'#7c3aed' },
@@ -64,18 +64,27 @@ const FALLBACK = {
 };
 
 export default function App() {
-  const [data, setData]       = useState(FALLBACK); // start with fallback instantly
+  // ✅ Start with FALLBACK — page loads instantly with data on Vercel
+  const [data, setData]       = useState(FALLBACK);
   const [showTop, setShowTop] = useState(false);
 
-  // Try to load from backend — if it works, replace fallback with live data
   useEffect(() => {
     const fetchAll = async () => {
       try {
         const [profile, projects, skills, education, achievements, certifications] = await Promise.all([
           getProfile(), getProjects(), getSkills(), getEducation(), getAchievements(), getCertifications()
         ]);
-        // Only update if all calls succeeded and returned data
-        if (profile.data && projects.data?.length && skills.data?.length) {
+
+        // ✅ Only replace fallback if backend returned VALID arrays with real data
+        const hasLiveData =
+          profile?.data &&
+          Array.isArray(projects?.data)       && projects.data.length       > 0 &&
+          Array.isArray(skills?.data)         && skills.data.length         > 0 &&
+          Array.isArray(education?.data)      && education.data.length      > 0 &&
+          Array.isArray(achievements?.data)   && achievements.data.length   > 0 &&
+          Array.isArray(certifications?.data) && certifications.data.length > 0;
+
+        if (hasLiveData) {
           setData({
             profile:        profile.data,
             projects:       projects.data,
@@ -85,9 +94,13 @@ export default function App() {
             certifications: certifications.data,
           });
           console.log('✅ Loaded from MongoDB');
+        } else {
+          // ✅ Backend returned null/empty — keep FALLBACK (Vercel safe)
+          console.log('⚠️ Backend offline or empty — using static fallback data');
         }
       } catch (err) {
-        console.log('⚠️ Backend offline — using local data');
+        // ✅ Any network error — keep FALLBACK silently
+        console.log('⚠️ Backend unreachable — using static fallback data');
       }
     };
     fetchAll();
