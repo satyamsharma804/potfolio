@@ -52,13 +52,13 @@ function SkillCard({ card }) {
         <div style={{width:38,height:38,background:'rgba(0,229,255,.08)',border:'1px solid rgba(0,229,255,.15)',borderRadius:10,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.1rem',flexShrink:0}}>{card.icon}</div>
         <span style={{fontWeight:700,fontSize:'.95rem',color:'#eaf0ff'}}>{card.title}</span>
       </div>
-      {card.bars?.length > 0 ? (
+      {Array.isArray(card.bars) && card.bars.length > 0 ? (
         <div style={{display:'flex',flexDirection:'column',gap:'1.1rem'}}>
           {card.bars.map(b => <SkillBar key={b.name} name={b.name} pct={b.pct} animate={animate}/>)}
         </div>
       ) : (
         <div style={{display:'flex',flexWrap:'wrap',gap:'.5rem',paddingTop:'.4rem'}}>
-          {card.tags?.map(t => (
+          {(Array.isArray(card.tags) ? card.tags : []).map(t => (
             <span key={t} style={{fontFamily:"'Space Mono',monospace",fontSize:'.62rem',padding:'.35rem .85rem',
               background:'rgba(124,111,255,.09)',border:'1px solid rgba(124,111,255,.18)',color:'#b0a5ff',borderRadius:6}}>{t}</span>
           ))}
@@ -78,7 +78,9 @@ export function Skills({ skills = [] }) {
           <p className="sec-sub">Languages, frameworks, tools & soft skills I use to build things.</p>
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'1.4rem'}}>
-          {skills.map((c,i) => <SkillCard key={c._id||i} card={c}/>)}
+          {(Array.isArray(skills) ? skills : []).map((c,i) => (
+            <SkillCard key={c._id||i} card={c}/>
+          ))}
         </div>
       </div></div>
     </section>
@@ -108,7 +110,7 @@ function ProjCard({ p }) {
           <span style={{position:'relative',zIndex:1}}>{p.emoji}</span>
         </div>
         <div style={{position:'absolute',bottom:'.9rem',left:'.9rem',display:'flex',gap:'.45rem',flexWrap:'wrap',zIndex:2}}>
-          {p.overlayTags?.map(t => (
+          {(Array.isArray(p.overlayTags) ? p.overlayTags : []).map(t => (
             <span key={t} style={{fontFamily:"'Space Mono',monospace",fontSize:'.6rem',fontWeight:700,
               padding:'.28rem .75rem',borderRadius:5,background:'rgba(8,14,28,.88)',
               border:'1px solid rgba(255,255,255,.1)',color:'#eaf0ff',backdropFilter:'blur(8px)'}}>{t}</span>
@@ -120,7 +122,7 @@ function ProjCard({ p }) {
         <div style={{fontSize:'1.08rem',fontWeight:800,color:'#eaf0ff',lineHeight:1.3}}>{p.name}</div>
         <div style={{fontSize:'.83rem',color:'var(--muted2)',lineHeight:1.78,flex:1}}>{p.desc}</div>
         <div style={{display:'flex',flexWrap:'wrap',gap:'.4rem'}}>
-          {p.tags?.map(t => (
+          {(Array.isArray(p.tags) ? p.tags : []).map(t => (
             <span key={t} style={{fontFamily:"'Space Mono',monospace",fontSize:'.6rem',padding:'.27rem .68rem',
               background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.09)',color:'var(--muted2)',borderRadius:5}}>{t}</span>
           ))}
@@ -132,30 +134,29 @@ function ProjCard({ p }) {
               textDecoration:'none',borderRadius:8,textAlign:'center',transition:'all .2s',
               boxShadow:'0 2px 12px rgba(124,111,255,.3)'}}>🚀 Live Demo</a>
           <a href={p.code} target="_blank" rel="noreferrer"
-                  style={{  flex:1,  padding:'.65rem 1rem',  background:'rgba(255,255,255,.04)',  color:'#eaf0ff',  fontFamily:"'Poppins',sans-serif",  fontSize:'.78rem',
-                    fontWeight:700,  textDecoration:'none',  borderRadius:8,  textAlign:'center',  border:'1px solid rgba(255,255,255,.12)',  transition:'all .2s',
-                    display:'flex',  alignItems:'center',   justifyContent:'center',  gap:'.4rem'
-                  }}>
-                  {/* GitHub SVG */}
-                  <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 
-                    6.53 5.47 7.59.4.07.55-.17.55-.38 
-                    0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94
-                    -.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52
-                    -.01-.53.63-.01 1.08.58 1.23.82.72 1.21
-                    1.87.87 2.33.66.07-.52.28-.87.51-1.07
-                    -1.78-.2-3.64-.89-3.64-3.95 
-                    0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 
-                    0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27 
-                    c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 
-                    2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 
-                    1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 
-                    1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 
-                    8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                  </svg>
-
-                  Source Code
-                </a>
+            style={{flex:1,padding:'.65rem 1rem',background:'rgba(255,255,255,.04)',color:'#eaf0ff',fontFamily:"'Poppins',sans-serif",fontSize:'.78rem',
+              fontWeight:700,textDecoration:'none',borderRadius:8,textAlign:'center',border:'1px solid rgba(255,255,255,.12)',transition:'all .2s',
+              display:'flex',alignItems:'center',justifyContent:'center',gap:'.4rem'
+            }}>
+            {/* GitHub SVG */}
+            <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 
+              6.53 5.47 7.59.4.07.55-.17.55-.38 
+              0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94
+              -.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52
+              -.01-.53.63-.01 1.08.58 1.23.82.72 1.21
+              1.87.87 2.33.66.07-.52.28-.87.51-1.07
+              -1.78-.2-3.64-.89-3.64-3.95 
+              0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 
+              0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27 
+              c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 
+              2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 
+              1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 
+              1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 
+              8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            Source Code
+          </a>
         </div>
       </div>
     </div>
@@ -172,7 +173,9 @@ export function Projects({ projects = [] }) {
           <p className="sec-sub">Full-stack applications built from scratch — real problems, real solutions.</p>
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(340px,1fr))',gap:'1.8rem'}}>
-          {projects.map((p,i) => <ProjCard key={p._id||i} p={p}/>)}
+          {(Array.isArray(projects) ? projects : []).map((p,i) => (
+            <ProjCard key={p._id||i} p={p}/>
+          ))}
         </div>
       </div></div>
     </section>
@@ -192,7 +195,7 @@ export function Education({ education = [] }) {
           <p className="sec-sub">My educational journey across institutions.</p>
         </div>
         <div style={{display:'flex',flexDirection:'column',gap:'1.1rem'}}>
-          {education.map((e,i) => (
+          {(Array.isArray(education) ? education : []).map((e,i) => (
             <div key={e._id||i}
               onMouseEnter={ev => { ev.currentTarget.style.transform='translateX(6px)'; ev.currentTarget.style.borderColor='rgba(0,229,255,.25)'; }}
               onMouseLeave={ev => { ev.currentTarget.style.transform=''; ev.currentTarget.style.borderColor=''; }}
@@ -240,7 +243,7 @@ export function Achievements({ achievements = [] }) {
           <p className="sec-sub">Milestones, hackathons, training & standout moments.</p>
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'1.4rem'}}>
-          {achievements.map((a,i) => (
+          {(Array.isArray(achievements) ? achievements : []).map((a,i) => (
             <div key={a._id||i}
               onMouseEnter={ev => { ev.currentTarget.style.transform='translateY(-5px)'; ev.currentTarget.style.borderColor='rgba(0,229,255,.25)'; ev.currentTarget.style.boxShadow='0 20px 40px rgba(0,0,0,.4)'; }}
               onMouseLeave={ev => { ev.currentTarget.style.transform=''; ev.currentTarget.style.borderColor=''; ev.currentTarget.style.boxShadow=''; }}
@@ -280,7 +283,7 @@ export function Certifications({ certifications = [] }) {
           <p className="sec-sub">Professional credentials validating my technical expertise.</p>
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(278px,1fr))',gap:'1.6rem'}}>
-          {certifications.map((c,i) => (
+          {(Array.isArray(certifications) ? certifications : []).map((c,i) => (
             <div key={c._id||i}
               onMouseEnter={ev => { ev.currentTarget.style.transform='translateY(-6px)'; ev.currentTarget.style.borderColor='rgba(124,111,255,.3)'; ev.currentTarget.style.boxShadow='0 20px 50px rgba(0,0,0,.5)'; }}
               onMouseLeave={ev => { ev.currentTarget.style.transform=''; ev.currentTarget.style.borderColor=''; ev.currentTarget.style.boxShadow=''; }}
