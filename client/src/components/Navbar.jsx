@@ -3,11 +3,11 @@ import { useState, useEffect } from 'react';
 const NAV = [
   { label:'Home',          id:'hero' },
   { label:'Skills',        id:'skills' },
-  { label:'Projects',      id:'projects' },
-  { label:'Education',     id:'education' },
-  { label:'Achievements',  id:'achievements' },
-  { label:'Certifications',id:'certificates' },
   { label:'Resume',        id:'resume-section' },
+  { label:'Projects',      id:'projects' },
+  { label:'Certifications',id:'certificates' },
+  { label:'Achievements',  id:'achievements' },
+  { label:'Education',     id:'education' },
   { label:'Contact',       id:'contact' },
 ];
 

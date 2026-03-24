@@ -134,16 +134,16 @@ export default function App() {
 
       <Hero           profile={data.profile} />
       <Skills         skills={data.skills} />
-      <Projects       projects={data.projects} />
-      <Education      education={data.education} />
-      <Achievements   achievements={data.achievements} />
-      <Certifications certifications={data.certifications} />
       <Resume
         profile={data.profile}
         projects={data.projects}
         education={data.education}
         certifications={data.certifications}
       />
+      <Projects       projects={data.projects} />
+      <Certifications certifications={data.certifications} />
+      <Achievements   achievements={data.achievements} />
+      <Education      education={data.education} />
       <Contact  profile={data.profile} />
       <Footer />
     </>
