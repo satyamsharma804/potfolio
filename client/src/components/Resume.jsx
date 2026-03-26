@@ -88,7 +88,7 @@ export default function Resume({ profile = {}, projects = [], education = [], ce
             {/* Stats */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1rem', textAlign: 'center' }}>
               {[
-                { num: `${safeProjects.length > 0 ? safeProjects.length : 3}+`, label: 'PROJECTS' },
+               { num: '5+', label: 'PROJECTS' },
                 { num: '200+', label: 'PROBLEMS' },
                 { num: p.cgpa || '7.9',  label: 'CGPA' },
               ].map((s, i) => (

@@ -133,13 +133,13 @@ export default function App() {
         }}>↑</button>
 
       <Hero           profile={data.profile} />
-      <Skills         skills={data.skills} />
       <Resume
         profile={data.profile}
         projects={data.projects}
         education={data.education}
         certifications={data.certifications}
       />
+      <Skills         skills={data.skills} />
       <Projects       projects={data.projects} />
       <Certifications certifications={data.certifications} />
       <Achievements   achievements={data.achievements} />

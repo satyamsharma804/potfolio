@@ -91,13 +91,13 @@ export default function Contact({ profile = {} }) {
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
                 <div>
                   <label style={labelStyle}>Name</label>
-                  <input required style={inputStyle} placeholder="John Doe"
+                  <input required style={inputStyle} placeholder="Enter Name"
                     value={form.name} onChange={e=>setForm({...form,name:e.target.value})}
                     onFocus={focusIn} onBlur={focusOut}/>
                 </div>
                 <div>
                   <label style={labelStyle}>Email</label>
-                  <input required type="email" style={inputStyle} placeholder="john@example.com"
+                  <input required type="email" style={inputStyle} placeholder="xyz@example.com"
                     value={form.email} onChange={e=>setForm({...form,email:e.target.value})}
                     onFocus={focusIn} onBlur={focusOut}/>
                 </div>

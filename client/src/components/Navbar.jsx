@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 
 const NAV = [
   { label:'Home',          id:'hero' },
-  { label:'Skills',        id:'skills' },
   { label:'Resume',        id:'resume-section' },
+  { label:'Skills',        id:'skills' },
   { label:'Projects',      id:'projects' },
   { label:'Certifications',id:'certificates' },
   { label:'Achievements',  id:'achievements' },
